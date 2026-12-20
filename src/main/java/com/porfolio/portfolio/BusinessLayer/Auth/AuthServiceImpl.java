@@ -38,7 +38,6 @@ public class AuthServiceImpl implements AuthService{
     }
 
     public LoginResponseModel login(LoginRequestModel request) {
-        // check both before deciding, so the answer doesn't reveal which one was wrong
         boolean usernameOk = adminUsername.equals(request.getUsername());
         boolean passwordOk = passwordEncoder.matches(request.getPassword(), adminPasswordHash);
 
